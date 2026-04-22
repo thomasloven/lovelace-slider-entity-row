@@ -14,6 +14,7 @@ export interface ControllerConfig {
   dir?: string;
   colorize?: boolean;
   show_icon?: boolean;
+  disable_tap?: boolean;
 }
 
 export abstract class Controller {

@@ -56,6 +56,7 @@ Available options:
 | `attribute`     | (see below)    | Which attribute the slider should control                                                                                                 |          |
 | `colorize`      | `true`/`false` | Colorize the bar (only for some attributes)                                                                                               | `false`  |
 | `dir`           | `ltr`/`rtl`    | Use this to override your languages Right-To-Left or Left-To-Right setting                                                                | language |
+| `disable_tap`   | `true`/`false` | `true`: Only the slider thumb responds to interaction — tapping the track does not commit a value. Lets users scroll past a slider on touch devices without accidentally changing its value | `false`  |
 
 Most general Entities row options like `name`, `icon` and `tap_action` et.al. are also supported.
 

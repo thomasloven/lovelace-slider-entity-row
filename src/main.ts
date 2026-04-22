@@ -53,8 +53,18 @@ class SliderEntityRow extends LitElement {
       return;
     const styleEl = document.createElement("style");
     styleEl.classList.add("slider-entity-row");
+    // disable_tap: make only the thumb interactive. Taps or swipes anywhere
+    // on the track pass through to the browser (native scroll); wa-slider's
+    // tap-to-seek never fires. Dragging the thumb still works because the
+    // thumbs keep pointer-events: auto, and their pointerdown bubbles up to
+    // #slider where wa-slider's DraggableElement listener reacts to it.
+    const disableTapCss = this._config.disable_tap
+      ? `#slider, #track, #indicator { pointer-events: none !important; }
+         #thumb, #thumb-min, #thumb-max { pointer-events: auto !important; }`
+      : "";
     styleEl.innerHTML = `.container .track::before{background: var(--_inactive-track-color);}
-    .container .track::after{background: var(--_active-track-color);}`;
+    .container .track::after{background: var(--_active-track-color);}
+    ${disableTapCss}`;
     this._slider.shadowRoot?.appendChild(styleEl);
   }
 
