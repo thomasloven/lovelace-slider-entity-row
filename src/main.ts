@@ -188,6 +188,7 @@ class SliderEntityRow extends LitElement {
         justify-content: flex-end;
         flex: 7;
         height: 40px;
+        gap: 8px !important;
       }
       .state {
         min-width: 45px;
@@ -196,6 +197,8 @@ class SliderEntityRow extends LitElement {
       ha-entity-toggle {
         min-width: auto;
         margin-left: 8px;
+        flex-shrink: 0 !important;
+        width: 38px;
       }
       ha-slider {
         width: 100%;
