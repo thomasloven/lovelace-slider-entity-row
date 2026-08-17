@@ -151,10 +151,19 @@ class SliderEntityRow extends LitElement {
       </div>
     `;
 
+    // The entities card defaults its rows to `color: "state"`, but skips any
+    // `custom:` type, so custom rows have to opt in themselves. Only applied
+    // when neither option is set, so explicit color/state_color still win.
+    const cfg = this._config as any;
+    const rowConfig =
+      cfg.color === undefined && cfg.state_color === undefined
+        ? { ...cfg, color: "state" }
+        : cfg;
+
     if (this._config.full_row)
       if (this._config.hide_when_off && c.isOff) return html``;
       else if (this._config.show_icon === true) {
-        const conf = this._config as any;
+        const conf = rowConfig;
         return html`
           <div class="wrapper">
             <state-badge
@@ -162,6 +171,7 @@ class SliderEntityRow extends LitElement {
               .stateObj=${c.stateObj}
               .overrideIcon=${conf.icon}
               .overrideImage=${conf.image}
+              .color=${conf.color}
               .stateColor=${conf.state_color}
             ></state-badge>
             ${content}
@@ -172,7 +182,7 @@ class SliderEntityRow extends LitElement {
     return html`
       <hui-generic-entity-row
         .hass=${this.hass}
-        .config=${this._config}
+        .config=${rowConfig}
         .catchInteraction=${false}
       >
         ${content}
