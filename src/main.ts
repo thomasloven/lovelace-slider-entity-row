@@ -188,6 +188,7 @@ class SliderEntityRow extends LitElement {
         justify-content: flex-end;
         flex: 7;
         height: 40px;
+        gap: 8px;
       }
       .state {
         min-width: 45px;
